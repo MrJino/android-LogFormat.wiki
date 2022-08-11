@@ -13,15 +13,23 @@ dependencies {
   implementation 'noh.jinil.android.log:LogFormat:1.0.4@aar'
 }
 ```
-in your code
+In your code (using retrofit interceptor)
 ```kotlin
+import noh.jinil.android.log.LogFormat
+
+val loggingInterceptor = HttpLoggingInterceptor { message ->
+    LogFormat.httpResponse(message)
+}.apply {
+    setLevel(HttpLoggingInterceptor.Level.BODY)
+}
+
 val httpClient = OkHttpClient.Builder()
-                   .addInterceptor(loggingInterceptor)
-                   .build()
+    .addInterceptor(loggingInterceptor)
+    .build()
 
 Retrofit.Builder()
-  .baseUrl(baseURL)
-  .client(httpClient)
-  .build()
-  .create(YourApi::class.java)
+    .baseUrl(baseURL)
+    .client(httpClient)
+    .build()
+    .create(YourApi::class.java)
 ```
